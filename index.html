@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alan Moisés Alfaro Muñoz | Portafolio</title>
+  <title data-i18n="title">Alan Moisés Alfaro Muñoz | Portafolio</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -145,6 +145,39 @@
       font-size: 0.85rem;
     }
 
+    .lang-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 10;
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.7rem;
+      cursor: pointer;
+    }
+
+    .lang-toggle button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--surface);
+    }
+
+    .lang-toggle button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -154,120 +187,124 @@
   </style>
 </head>
 <body>
+  <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
   <div class="container">
     <header>
       <h1>Alan Moisés Alfaro Muñoz</h1>
-      <p class="subtitle">Estudiante de Ingeniería en Sistemas Computacionales · TecNM Campus León (2022 – 2027)</p>
-      <p class="bio">
+      <p class="subtitle" data-i18n="subtitle">Estudiante de Ingeniería en Sistemas Computacionales · TecNM Campus León (2022 – 2027)</p>
+      <p class="bio" data-i18n="bio">
         Estudiante de Ingeniería en Sistemas Computacionales con formación en redes (Cisco CCNA), bases de datos y desarrollo de software, además de curso de fundamentos en AWS Cloud. Desarrollo aplicaciones de escritorio y web, y cuento con experiencia en atención al cliente, resolución de incidencias y trabajo en equipo.
       </p>
       <div class="links">
         <a href="https://www.linkedin.com/in/moises-alfaro-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="secondary" href="https://github.com/alpha-am7" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="secondary" href="#contacto">Contacto</a>
+        <a class="secondary" href="#contacto" data-i18n="nav_contact">Contacto</a>
       </div>
     </header>
 
     <section id="proyectos">
-      <h2>Proyectos</h2>
+      <h2 data-i18n="h_projects">Proyectos</h2>
 
       <div class="item">
         <div class="item-header">
           <span>Alpha Insurix</span>
-          <span class="item-meta">Aplicación de escritorio · Proyecto personal</span>
+          <span class="item-meta" data-i18n="p1_meta">Aplicación de escritorio · Proyecto personal</span>
         </div>
-        <p class="item-meta">Stack: Electron · JavaScript · SQLite · <a href="https://github.com/alpha-am7/alpha-insurix" target="_blank" rel="noopener noreferrer">Ver ficha en GitHub</a></p>
-        <p>
-         Aplicación de escritorio para Windows, desarrollada para uso propio, que centraliza clientes, pólizas, renovaciones y comisiones de un agente de seguros, con los datos guardados localmente en una base de datos SQLite.
+        <p class="item-meta" data-i18n="p1_stack">Stack: Electron · JavaScript · SQLite · <a href="https://github.com/alpha-am7/alpha-insurix" target="_blank" rel="noopener noreferrer">Ver ficha en GitHub</a></p>
+        <p data-i18n="p1_desc">
+          Aplicación de escritorio para Windows, desarrollada para uso propio, que centraliza clientes, pólizas, renovaciones y comisiones de un agente de seguros, con acceso por roles y respaldos automáticos diarios. Los datos se guardan localmente en una base de datos SQLite.
         </p>
       </div>
 
       <div class="item">
         <div class="item-header">
-          <span>Red empresarial simulada en Cisco Packet Tracer</span>
-          <span class="item-meta">Laboratorio de redes · Proyecto Personal en Cisco Packet Tracer</span>
+          <span data-i18n="p2_t">Red empresarial simulada en Cisco Packet Tracer</span>
+          <span class="item-meta" data-i18n="p2_meta">Laboratorio de redes · Proyecto personal</span>
         </div>
-        <p class="item-meta">VLANs 802.1Q · Router-on-a-stick · OSPF · DHCP · ACL · Port Security · SSH · DNS/HTTP · NAT/PAT · <a href="https://github.com/alpha-am7/red-empresarial-packet-tracer" target="_blank" rel="noopener noreferrer">Ver repositorio</a></p>
-        <p>
+        <p class="item-meta" data-i18n="p2_stack">VLANs 802.1Q · Router-on-a-stick · OSPF · DHCP · ACL · Port Security · SSH · DNS/HTTP · NAT/PAT · <a href="https://github.com/alpha-am7/red-empresarial-packet-tracer" target="_blank" rel="noopener noreferrer">Ver repositorio</a></p>
+        <p data-i18n="p2_desc">
           Topología empresarial de dos sedes (matriz y sucursal) con salida a internet simulada, segmentación en VLANs (Ventas, TI y Servidores), enrutamiento dinámico OSPF, control de tráfico con ACL extendida y port security, administración por SSH y traducción NAT con PAT.
         </p>
       </div>
     </section>
 
     <section id="experiencia">
-      <h2>Experiencia</h2>
+      <h2 data-i18n="h_exp">Experiencia</h2>
 
       <div class="item">
         <div class="item-header">
-          <span>Atención al cliente y caja — Club Palmas Padel House</span>
-          <span class="item-meta">Nov. 2024 – Ago. 2025 (Suplente esporádico: Sep. 2025 – Oct. 2026)</span>
+          <span data-i18n="e1_t">Atención al cliente y caja — Club Palmas Padel House</span>
+          <span class="item-meta" data-i18n="e1_d">Nov. 2024 – Ago. 2025 (Suplente esporádico: Sep. 2025 – Oct. 2026)</span>
         </div>
-        <p>
+        <p data-i18n="e1_p">
           Atención a clientes, operación de caja (recepción de pagos y cortes), resolución oportuna de incidencias, reporte de fallas del sistema al equipo de desarrollo y capacitación a personal de nuevo ingreso.
         </p>
       </div>
 
       <div class="item">
         <div class="item-header">
-          <span>Profesor suplente — Instituto Pierre Faure</span>
-          <span class="item-meta">Ago. 2024 – Dic. 2024</span>
+          <span data-i18n="e2_t">Profesor suplente — Instituto Pierre Faure</span>
+          <span class="item-meta" data-i18n="e2_d">Ago. 2024 – Dic. 2024</span>
         </div>
-        <p>
+        <p data-i18n="e2_p">
           Impartición de clases de distintas materias, asesoría personalizada a alumnos, evaluación de exámenes y trabajos con retroalimentación y manejo de grupo.
         </p>
       </div>
 
       <div class="item">
         <div class="item-header">
-          <span>Staff de logística y atención a clientes — Keeper Kombat (RINAT)</span>
-          <span class="item-meta">Ediciones 2023, 2024, 2025 y 2026</span>
+          <span data-i18n="e3_t">Staff de logística y atención a clientes — Keeper Kombat (RINAT)</span>
+          <span class="item-meta" data-i18n="e3_d">Ediciones 2023, 2024, 2025 y 2026</span>
         </div>
-        <p>
+        <p data-i18n="e3_p">
           Coordinación de flujo de personas en accesos y áreas comunes, atención a dudas de asistentes y gestión de registro y ubicación de participantes.
         </p>
       </div>
     </section>
 
     <section id="certificaciones">
-      <h2>Certificaciones y formación complementaria</h2>
+      <h2 data-i18n="h_cert">Certificaciones y formación complementaria</h2>
 
       <div class="item">
         <div class="item-header">
-          <span>AWS Cloud Practitioner Essentials (Curso)</span>
-          <span class="item-meta">Noviembre 2026</span>
+          <span data-i18n="c1_t">AWS Cloud Practitioner Essentials (Curso)</span>
+          <span class="item-meta" data-i18n="c1_d">Noviembre 2026</span>
         </div>
         <p class="item-meta">Amazon Web Services (AWS)</p>
       </div>
 
       <div class="item">
         <div class="item-header">
-          <span>CCNA: Redes Empresariales, Seguridad y Automatización</span>
-          <span class="item-meta">Junio 2026</span>
+          <span data-i18n="c2_t">CCNA: Redes Empresariales, Seguridad y Automatización (Curso)</span>
+          <span class="item-meta" data-i18n="c2_d">Junio 2026</span>
         </div>
         <p class="item-meta">Cisco Networking Academy</p>
       </div>
 
       <div class="item">
         <div class="item-header">
-          <span>CCNA: Fundamentos de Conmutación, Enrutamiento y Redes Inalámbricas</span>
-          <span class="item-meta">Enero 2026</span>
+          <span data-i18n="c3_t">CCNA: Fundamentos de Conmutación, Enrutamiento y Redes Inalámbricas (Curso)</span>
+          <span class="item-meta" data-i18n="c3_d">Enero 2026</span>
         </div>
         <p class="item-meta">Cisco Networking Academy</p>
       </div>
 
       <div class="item">
         <div class="item-header">
-          <span>Cisco Introducción a las Redes</span>
-          <span class="item-meta">Diciembre 2024</span>
+          <span data-i18n="c4_t">Cisco Introducción a las Redes (Curso)</span>
+          <span class="item-meta" data-i18n="c4_d">Diciembre 2024</span>
         </div>
         <p class="item-meta">Cisco Networking Academy</p>
       </div>
     </section>
 
     <section id="habilidades">
-      <h2>Habilidades</h2>
+      <h2 data-i18n="h_skills">Habilidades</h2>
       <div class="tags">
-        <span class="tag">Redes (Cisco CCNA)</span>
+        <span class="tag" data-i18n="s_net">Redes (formación Cisco CCNA)</span>
         <span class="tag">Windows</span>
         <span class="tag">Linux</span>
         <span class="tag">SQL Server</span>
@@ -276,24 +313,96 @@
         <span class="tag">PHP</span>
         <span class="tag">JavaScript</span>
         <span class="tag">Electron</span>
-        <span class="tag">Fundamentos AWS Cloud</span>
+        <span class="tag" data-i18n="s_aws">Fundamentos AWS Cloud</span>
         <span class="tag">Microsoft Office</span>
-        <span class="tag">Inglés avanzado </span>
+        <span class="tag" data-i18n="s_en">Inglés avanzado</span>
       </div>
     </section>
 
     <section id="contacto">
-      <h2>Contacto</h2>
-      <p>
+      <h2 data-i18n="h_contact">Contacto</h2>
+      <p data-i18n="contact_p">
         León, Guanajuato, México · Correo: <a href="mailto:moises.alfaro.dev@gmail.com">moises.alfaro.dev@gmail.com</a> ·
         <a href="https://www.linkedin.com/in/moises-alfaro-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="https://github.com/alpha-am7" target="_blank" rel="noopener noreferrer">GitHub</a>
       </p>
     </section>
 
-    <footer>
+    <footer data-i18n="foot">
       Alan Moisés Alfaro Muñoz · Portafolio alojado en GitHub Pages
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var EN = {
+  "title": "Alan Moisés Alfaro Muñoz | Portfolio",
+  "subtitle": "Computer Systems Engineering student · TecNM Campus León (2022 – 2027)",
+  "bio": "Computer Systems Engineering student with training in networking (Cisco CCNA coursework), databases and software development, plus an AWS Cloud fundamentals course. I build desktop and web applications, and I have experience in customer service, incident resolution and teamwork.",
+  "nav_contact": "Contact",
+  "h_projects": "Projects",
+  "p1_meta": "Desktop application · Personal project",
+  "p1_stack": "Stack: Electron · JavaScript · SQLite · <a href=\"https://github.com/alpha-am7/alpha-insurix\" target=\"_blank\" rel=\"noopener noreferrer\">View on GitHub</a>",
+  "p1_desc": "Windows desktop application, built for my own use, that centralizes an insurance agent's clients, policies, renewals and commissions, with role-based access and automatic daily backups. Data is stored locally in a SQLite database.",
+  "p2_t": "Simulated enterprise network in Cisco Packet Tracer",
+  "p2_meta": "Networking lab · Personal project",
+  "p2_stack": "VLANs 802.1Q · Router-on-a-stick · OSPF · DHCP · ACL · Port Security · SSH · DNS/HTTP · NAT/PAT · <a href=\"https://github.com/alpha-am7/red-empresarial-packet-tracer\" target=\"_blank\" rel=\"noopener noreferrer\">View repository</a>",
+  "p2_desc": "Two-site enterprise topology (headquarters and branch) with simulated internet access, VLAN segmentation (Sales, IT and Servers), OSPF dynamic routing, traffic control with an extended ACL and port security, SSH administration, and NAT with PAT.",
+  "h_exp": "Experience",
+  "e1_t": "Customer service and cashier — Club Palmas Padel House",
+  "e1_d": "Nov. 2024 – Aug. 2025 (Occasional substitute: Sep. 2025 – Oct. 2026)",
+  "e1_p": "Customer service, cash register operation (payments and cash counts), timely incident resolution, reporting system failures to the development team, and training new staff.",
+  "e2_t": "Substitute teacher — Instituto Pierre Faure",
+  "e2_d": "Aug. 2024 – Dec. 2024",
+  "e2_p": "Teaching classes in several subjects, one-on-one tutoring, grading exams and assignments with feedback, and classroom management.",
+  "e3_t": "Logistics and customer service staff — Keeper Kombat (RINAT)",
+  "e3_d": "2023, 2024, 2025 and 2026 editions",
+  "e3_p": "Crowd flow coordination at entrances and common areas, answering attendees' questions, and managing participant registration and seating.",
+  "h_cert": "Certifications and additional training",
+  "c1_t": "AWS Cloud Practitioner Essentials (Course)",
+  "c1_d": "November 2026",
+  "c2_t": "CCNA: Enterprise Networking, Security, and Automation (Course)",
+  "c2_d": "June 2026",
+  "c3_t": "CCNA: Switching, Routing, and Wireless Essentials (Course)",
+  "c3_d": "January 2026",
+  "c4_t": "Cisco Introduction to Networks (Course)",
+  "c4_d": "December 2024",
+  "h_skills": "Skills",
+  "s_net": "Networking (Cisco CCNA coursework)",
+  "s_aws": "AWS Cloud fundamentals",
+  "s_en": "Advanced English",
+  "h_contact": "Contact",
+  "contact_p": "León, Guanajuato, Mexico · Email: <a href=\"mailto:moises.alfaro.dev@gmail.com\">moises.alfaro.dev@gmail.com</a> ·\n        <a href=\"https://www.linkedin.com/in/moises-alfaro-dev/\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn</a> ·\n        <a href=\"https://github.com/alpha-am7\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub</a>",
+  "foot": "Alan Moisés Alfaro Muñoz · Portfolio hosted on GitHub Pages"
+};
+      var els = document.querySelectorAll('[data-i18n]');
+      var ES = {};
+      els.forEach(function (el) { ES[el.getAttribute('data-i18n')] = el.innerHTML; });
+      var buttons = document.querySelectorAll('.lang-toggle button');
+
+      function setLang(lang, save) {
+        var dict = lang === 'en' ? EN : ES;
+        els.forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+        document.documentElement.lang = lang;
+        document.title = dict.title;
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+        });
+        if (save) { try { localStorage.setItem('lang', lang); } catch (e) {} }
+      }
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); });
+      });
+
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      var initial = saved || ((navigator.language || 'es').toLowerCase().indexOf('en') === 0 ? 'en' : 'es');
+      if (initial === 'en') setLang('en', false);
+    })();
+  </script>
 </body>
 </html>
